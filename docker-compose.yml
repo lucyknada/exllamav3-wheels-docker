@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  exllamav3-builder:
+    build: .
+    runtime: nvidia
+    volumes:
+      - ./dist:/workspace/dist
+    command: >
+      bash -c "
+        rm -rf src &&
+        git clone --depth 1 --branch dev https://github.com/turboderp-org/exllamav3.git src &&
+        cd src &&
+        python3.13 -m pip wheel . --use-pep517 --no-build-isolation --no-deps -w /workspace/dist
+      "
